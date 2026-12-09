@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Niche breakouts: what's going viral in your niche on TikTok, Reels and Shorts
@@ -24,7 +24,7 @@ Every number comes from Virlo calls made in this run. The method is in `../virlo
 Not for: one named creator (→ creator-teardown), one video (→ video-teardown), this week's memes and formats spreading across all niches (→ trend-radar), sounds (→ sound-scout), a ready list of post ideas (→ content-ideas, which runs this first).
 
 ## Before you start
-1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). If there is no MCP and no key, use **preview mode**: show the closest report from this skill's `samples/` folder, labelled as a sample, and the setup steps. Make no calls.
+1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). If there is no MCP and no key, use **preview mode**: show the closest report from this skill's `samples/` folder, labelled as a sample, and the setup steps. Make no calls.
 2. **Read `virlo-research/brief.md`** if it exists: search words, platforms, region and language, what they can film, creator size, avoid list. If it's missing, offer `brand-brief` in one line and go on.
 3. **Set the ask** in one line before calling: topic words, window, platforms, any region, language or look.
    - **No `looks_like` in A, B or C** unless the user asked for a look in this request. It reranks away from Virality Score and narrows the niche, which can hide an under-supplied format. What the brief says they can film is applied in step 6, when picking moves.

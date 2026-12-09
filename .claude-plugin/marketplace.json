@@ -5,13 +5,13 @@
     "url": "https://dev.virlo.ai"
   },
   "metadata": {
-    "description": "Virlo's free social media skills for AI agents: TikTok, Instagram Reels, YouTube Shorts.",
-    "version": "1.0.0"
+    "description": "OpenShortForm by Virlo: open-source short-form video intelligence skills for TikTok, Instagram Reels and YouTube Shorts.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "social-media-skills",
-      "description": "17 free social media research skills for TikTok, Reels and Shorts: niche breakouts, trend radar, hook bank, sound scout, content ideas, scripts, competitor watch, creator and video teardowns, creator finder, audience voice, Meta ad watch, launch and niche monitors.",
+      "description": "1 free account audit (no API key) + 17 Virlo-powered short-form video intelligence skills for TikTok, Reels and Shorts: niche breakouts, trend radar, hook bank, sound scout, content ideas, scripts, competitor watch, creator and video teardowns, creator finder, audience voice, Meta ad watch, launch and niche monitors.",
       "source": "./"
     }
   ]

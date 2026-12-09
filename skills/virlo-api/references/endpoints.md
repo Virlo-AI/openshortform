@@ -397,7 +397,7 @@ Suggest keywords for an intent
 ### `POST /v1/agents`
 Create a content research agent
 - Cost: $0.50 per run ($1.50 with Data Intelligence); recurring agents bill every run. MCP: `create_research_agent`
-- Body (JSON): `is_recurring`*, `intent`*, `keywords[]`*, `name`, `platforms[]` (youtube|tiktok|instagram|meta_ads), `cadence`, `exclude_keywords[]`, `exclude_keywords_strict`, `meta_ads_enabled`, `data_intelligence_enabled`, `english_only`, `autopilot`
+- Body (JSON): `is_recurring`*, `intent`*, `keywords[]`, `name`, `platforms[]` (youtube|tiktok|instagram|meta_ads), `cadence`, `exclude_keywords[]`, `exclude_keywords_strict`, `meta_ads_enabled`, `data_intelligence_enabled`, `english_only`, `autopilot`
 
 ### `GET /v1/agents`
 List content research agents
@@ -434,13 +434,13 @@ Get a compact, agent-ready summary for an agent
 Get an agent’s videos
 - Cost: free. MCP: `get_agent_data`
 - Path: `id`*
-- Query: `limit`, `page`, `min_views`, `platforms` (youtube|tiktok|instagram), `start_date`, `end_date`, `order_by` (publish_date|views|created_at), `sort` (asc|desc), `intent_match`, `region`, `include_transcript`
+- Query: `limit`, `page`, `offset`, `min_views`, `platforms` (youtube|tiktok|instagram), `start_date`, `end_date`, `order_by` (publish_date|views|created_at), `sort` (asc|desc), `intent_match`, `region`, `include_transcript`
 
 ### `GET /v1/agents/{id}/slideshows`
 Get an agent’s slideshows
 - Cost: free. MCP: `get_agent_data`
 - Path: `id`*
-- Query: `limit`, `page`, `min_views`, `platforms` (youtube|tiktok|instagram), `start_date`, `end_date`, `order_by` (publish_date|views|created_at), `sort` (asc|desc), `intent_match`, `region`
+- Query: `limit`, `page`, `offset`, `min_views`, `platforms` (youtube|tiktok|instagram), `start_date`, `end_date`, `order_by` (publish_date|views|created_at), `sort` (asc|desc), `intent_match`, `region`
 
 ### `GET /v1/agents/{id}/ads`
 Get an agent’s Meta ads
@@ -672,3 +672,10 @@ Get a checkout link to add balance
 Turn auto top-up off, or ask the owner to turn it on
 - Cost: free. MCP: `set_auto_top_up`
 - Body (JSON): `enabled`*, `amount_usd`, `when_below_usd`
+
+## Other
+
+### `POST /v1/feedback`
+Send feedback to the Virlo team
+- Cost: free. MCP: `—`
+- Body (JSON): `message`*, `category` (feature_request|bug|data_quality|other), `context`, `rating`

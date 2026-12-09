@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Video teardown: why this TikTok went viral, and a remix for you
@@ -29,7 +29,7 @@ Then it writes a remix the user can film, with openings to test.
 Not for: a whole account (→ creator-teardown) or a niche (→ niche-breakouts).
 
 ## Before you start
-1. **Use the data layer in the sibling folder `../virlo-api/`.** It's installed alongside this skill; if it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`.
+1. **Use the data layer in the sibling folder `../virlo-api/`.** It's installed alongside this skill; if it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`.
    - Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call.
    - Every HTTP call below runs through `$S`, which means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder. Never `cd` into the skill folder, so `virlo-research/` stays in their project. With MCP, use the tool named beside each call.
    - With no MCP and no key, use preview mode: show this skill's `samples/` labelled as a sample, plus the setup steps.

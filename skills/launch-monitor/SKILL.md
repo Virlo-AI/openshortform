@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Launch monitor: TikTok analytics for your posts against your typical views
@@ -26,7 +26,7 @@ This skill answers all three from live numbers, then says what to do next for ea
 Not for: benchmarking a rival (what they post, what works for them, the gaps they leave: → competitor-watch) or a full breakdown of why one video worked (→ video-teardown). "How are this account's latest posts doing against its typical views?" works for any public account; the account's own typical views are the yardstick either way.
 
 ## Before you start
-1. **Use the data layer in the sibling folder `../virlo-api/`.** If it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`. Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call; `$S` means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no usable MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps and this run's price.
+1. **Use the data layer in the sibling folder `../virlo-api/`.** If it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`. Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call; `$S` means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no usable MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps and this run's price. Also offer the free route in one line: the shortform-audit skill measures one account against its own posts from a CSV the user fills in or exports, with no key (`npx skills add Virlo-AI/openshortform --skill shortform-audit`).
 2. **Get the account handle and platform,** plus the launch post URLs if they're older than the latest page. A pasted link gives both (a short share link resolves through `raw_video`). Cross-posted to several platforms? One page per platform.
 3. **Say the price in a reply to the user,** before the first paid call: "a page of your latest posts ($0.01) plus one comment page per launch post ($0.01 each)." A post below typical can add two opening-line reads ($0.01 each, step 8). Most checks are $0.01–$0.05.
    - Ongoing tracking (`track_video` / `track_creator`, $0.25 a check, it runs by itself) is offered only when the user wants alerts. Say how to stop it.

@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Ad watch: Meta Ad Library research on any brand's Facebook and Instagram ads
@@ -22,7 +22,7 @@ What a competitor pays to show tells you what they're betting on: which product,
 Not for: organic TikTok, Reels or Shorts posts (→ competitor-watch), proven opening lines from organic breakouts (→ hook-bank), a full video ad script (→ script-writer). The Ad Library covers Meta platforms only.
 
 ## Before you start
-1. **Use the data layer in the sibling folder `../virlo-api/`.** If it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`. Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call; `$S` means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no usable MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps and this run's price.
+1. **Use the data layer in the sibling folder `../virlo-api/`.** If it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`. Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call; `$S` means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no usable MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps and this run's price.
 2. **Read the brief** (`virlo-research/brief.md`): competitors, region, category, avoid list, the proof the user owns. "My competitors" means the brief's list; with no brief, ask for the names in one line.
 3. **Set the country:** the one the user names, else the brief's region. With neither, leave `country` out and say so in the answer: the API's default is every country, which mixes languages and markets.
 4. **Say the price in a reply to the user,** before the first paid call: "one page of ads per brand or keyword at $0.01 (about 30 ads). An extra $0.01 if a name is ambiguous, and $0.01 more per brand for the ads they've stopped." Three brands with stopped ads is about $0.06.

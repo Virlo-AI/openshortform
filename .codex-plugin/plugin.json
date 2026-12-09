@@ -1,12 +1,12 @@
 {
   "name": "social-media-skills",
-  "description": "Social media skills for Claude Code and AI agents: what's breaking out in your niche on TikTok, Instagram Reels and YouTube Shorts, why it worked, and what to post next. Outlier videos measured against each creator's own posts, proven hooks, trends, sounds, scripts, competitors, creators, comments and Meta ads, from Virlo's database of 23M+ analysed videos.",
-  "version": "1.0.0",
+  "description": "OpenShortForm: open-source short-form video intelligence for Claude Code and AI agents. A free audit of any TikTok, YouTube Shorts or Instagram Reels account (every post measured against the account's own typical views, no API key), plus 17 Virlo-powered skills for what's breaking out across a whole niche: outliers, hooks, trends, sounds, scripts, competitors, creators, comments and Meta ads.",
+  "version": "1.1.0",
   "author": {
     "name": "Virlo"
   },
-  "homepage": "https://dev.virlo.ai/docs/skills",
-  "repository": "https://github.com/Virlo-AI/social-media-skills",
+  "homepage": "https://github.com/Virlo-AI/openshortform",
+  "repository": "https://github.com/Virlo-AI/openshortform",
   "license": "MIT",
   "skills": "./skills/"
 }

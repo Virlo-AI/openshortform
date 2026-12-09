@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Creator teardown: TikTok creator analysis, what to borrow
@@ -26,10 +26,10 @@ What does this account actually do, and which part of it works? This skill cover
 Not for: one video (→ video-teardown) or finding creators to work with (→ creator-finder).
 
 ## Before you start
-1. **Use the data layer in the sibling folder `../virlo-api/`.** It's installed alongside this skill; if it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`.
+1. **Use the data layer in the sibling folder `../virlo-api/`.** It's installed alongside this skill; if it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`.
    - Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call.
    - Every HTTP call below runs through `$S`, which means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder. Never `cd` into the skill folder, so `virlo-research/` stays in their project. With MCP, use the tool named beside each call.
-   - With no MCP and no key, use preview mode: show this skill's `samples/` labelled as a sample, plus the setup steps.
+   - With no MCP and no key, use preview mode: show this skill's `samples/` labelled as a sample, plus the setup steps. Also offer the free route in one line: the shortform-audit skill measures one account against its own posts from a CSV the user fills in or exports, with no key (`npx skills add Virlo-AI/openshortform --skill shortform-audit`).
 2. **Get the handle and platform.** YouTube reads Shorts only; Instagram reads Reels only. Transcripts may come back empty for Instagram; if so, step 4 reads the captions instead.
 3. **Read `virlo-research/brief.md`** if it exists, for the user's niche and voice in step 6.
 4. **Say the price in a reply to the user,** before the first paid call: "profile, one page of latest posts, two transcripts, $0.01 each: $0.04. Each older page is $0.01 more." On Instagram say "$0.02–0.04, depending on whether the transcripts return": an empty transcript is still billed.

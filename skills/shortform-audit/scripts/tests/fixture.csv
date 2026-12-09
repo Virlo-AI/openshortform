@@ -1,0 +1,11 @@
+url,posted,views,likes,comments,shares,saves,duration_s,caption,pinned,paid
+https://example.com/p0,2026-01-02,900K,90K,900,10,10,20,old pinned hit,yes,
+https://example.com/p1,2026-11-20T14:00:00Z,1.2M,96000,800,4000,9000,22,big one,,
+https://example.com/p2,2026-11-18T19:00:00Z,"10,000",700,20,10,30,25,normal,,
+https://example.com/p3,2026-11-15T19:30:00Z,12000,800,25,12,25,40,normal,,
+https://example.com/p4,2026-11-12T08:00:00Z,8000,500,15,5,20,45,normal,,
+https://example.com/p5,2026-11-10T20:00:00Z,9000,600,18,6,22,70,normal,,
+https://example.com/p6,2026-11-08T21:00:00Z,2000000,4000,300,100,50,18,boosted,,
+https://example.com/p7,2026-11-05T13:00:00Z,0,0,12,0,0,30,missing count,,
+https://example.com/p8,2026-11-01T19:00:00Z,150000,12000,200,300,800,24,second hit,,
+https://example.com/p9,2026-10-20T19:00:00Z,11000,700,22,9,25,26,normal,,

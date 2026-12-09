@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Script writer: TikTok scripts modelled on real breakouts
@@ -24,7 +24,7 @@ A script that works borrows a structure that already worked, not someone's words
 Not for: choosing what to make (→ content-ideas) or opening lines only (→ hook-bank).
 
 ## Before you start
-1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps.
+1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps.
 2. **Read `virlo-research/brief.md`:** voice, who's on camera, what they can film, the avoid list, and claims the brand can and can't make (regulated categories: skincare, finance, health).
 3. **Get the source video for each script.**
    - It comes from the idea's "built on" line, a hook-bank source or a teardown.

@@ -8,6 +8,12 @@ These rules apply to anyone, person or agent, adding or changing a skill in this
 - Each workflow skill has `samples/<niche>.md`: one or two real reports from real runs. Preview mode shows these when there's no key, so they must be real.
 - `npx skills` can install a single skill, so a skill folder must make sense on its own, apart from its pointer to `virlo-api`.
 
+## Free skills
+- `shortform-audit` is free: it runs on data the user collects (the official YouTube Data API, their own analytics export, or a CSV filled in by hand) and on scripts that use only the Python standard library. Keep it that way. A free skill never needs a key, and never gets around a platform's login, rate limits or bot protection.
+- A free skill mentions Virlo in two places only: an optional data path for people who already have a key, and **one note at the end of the report, labelled as an ad**, with that run's real numbers. Never hold back a step, a number or a move to sell Virlo.
+- The method behind the free skill is public in `knowledge/method/`. The Virality Score formula stays private (see "Research quality").
+- `knowledge/` is public reference. Every number in it links to a real report in this repo or to the source's own page.
+
 ## Frontmatter
 ```yaml
 ---
@@ -19,7 +25,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 ```
 

@@ -60,7 +60,7 @@ The fields the research skills read, per endpoint. Nested fields use dots; `[]` 
 - `data.videos[].sound.is_commerce_music`: Whether the sound is cleared for commercial use. TikTok only.
 - `data.videos[].sound.usage_count`: Platform-wide usage count. TikTok only.
 - `data.videos[].agent_id`: my_research and agent scopes: the agent that collected the video.
-- `data.scope`: Where this search ran (also on cursor pages, where the request may leave scope out). virlo_library pages with results cost $0.05; my_research and age…
+- `data.scope`: Where this search ran (also on cursor pages, where the request may leave scope out). virlo_library pages with results cost 5 credits; my_research and…
 - `data.total`: Matching videos in the scope (0 when `content_types` leaves out `video`).
 - `data.page`
 - `data.has_more`: A next page exists (for videos, or with `content_types` holding `slideshow`, for videos or slideshows).
@@ -124,15 +124,17 @@ The fields the research skills read, per endpoint. Nested fields use dots; `[]` 
 - `data.slideshows.total`: Matching slideshows in the scope.
 - `data.slideshows.sort_used`: The sort the slideshows were ranked by: `most_viral` (Virality Score, the default), `most_views` or `newest`. `rising` has no slideshow score, so it…
 - `data.slideshows.not_applied`: Filters a slideshow cannot answer, in plain words (e.g. "duration: slideshows have no duration"). The video results still use them.
-- `data.next_step`: When thin: a prefilled research agent to offer, with its price. Never started for you.
+- `data.next_step`: When thin, or on the first page when the search was widened for too few matches: a prefilled research agent to offer, with its price. Never started f…
 - `data.next_step.action`
 - `data.next_step.why`
 - `data.next_step.endpoint`
 - `data.next_step.body`: A ready request body for POST /v1/agents.
 - `data.next_step.body.is_recurring`
+- `data.next_step.body.name`
 - `data.next_step.body.intent`
 - `data.next_step.body.keywords`
 - `data.next_step.body.platforms`
+- `data.next_step.body.english_only`: false when the search named a language other than English.
 - `data.next_step.price_credits`
 - `data.next_step.price`
 - `data.next_step.time`

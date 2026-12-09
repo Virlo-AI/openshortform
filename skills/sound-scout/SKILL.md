@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Sound scout: trending TikTok sounds before they peak, cleared for brands
@@ -21,7 +21,7 @@ A sound is worth using when it's early, when you know what people are doing with
 Not for: formats and memes in general (→ trend-radar, which lists breakout sounds too but doesn't open them), what works in one niche (→ niche-breakouts).
 
 ## Before you start
-1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps.
+1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps.
 2. **Read `virlo-research/brief.md`.** A brand or business account on TikTok can only use sounds cleared for commercial use; a creator can use any. Instagram and YouTube sounds carry no clearance flag in Virlo.
 3. **Pick the path:**
    - **One named sound** ("can we use <song>?"): step A.
