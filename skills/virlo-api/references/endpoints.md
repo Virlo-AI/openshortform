@@ -392,12 +392,12 @@ Run the same lookup again
 ### `POST /v1/agents/suggest-keywords`
 Suggest keywords for an intent
 - Cost: free. MCP: `—`
-- Body (JSON): `intent`*, `topic_hint`, `platforms[]` (youtube|tiktok|instagram), `existing_keywords[]`, `mode` (create|refresh|opportunity), `desired_count`, `use_web_grounding`
+- Body (JSON): `intent`*, `topic_hint`, `platforms[]` (youtube|tiktok|instagram), `existing_keywords[]`, `languages[]` (en|es|pt|fr|de|ja|ko|it|ar|hi|id|tr|ru|zh|…), `mode` (create|refresh|opportunity), `desired_count`, `use_web_grounding`
 
 ### `POST /v1/agents`
 Create a content research agent
 - Cost: $0.50 per run ($1.50 with Data Intelligence); recurring agents bill every run. MCP: `create_research_agent`
-- Body (JSON): `is_recurring`*, `intent`*, `keywords[]`, `name`, `platforms[]` (youtube|tiktok|instagram|meta_ads), `cadence`, `exclude_keywords[]`, `exclude_keywords_strict`, `meta_ads_enabled`, `data_intelligence_enabled`, `english_only`, `autopilot`
+- Body (JSON): `is_recurring`*, `intent`*, `keywords[]`, `name`, `platforms[]` (youtube|tiktok|instagram|meta_ads), `cadence`, `exclude_keywords[]`, `exclude_keywords_strict`, `meta_ads_enabled`, `data_intelligence_enabled`, `english_only`, `languages[]` (en|es|pt|fr|de|ja|ko|it|ar|hi|id|tr|ru|zh|…), `autopilot`
 
 ### `GET /v1/agents`
 List content research agents
@@ -418,7 +418,7 @@ Get a content research agent
 Update a content research agent
 - Cost: free. MCP: `get_agent_report, update_agent, delete_agent`
 - Path: `id`*
-- Body (JSON): `name`, `active`, `keywords[]`, `platforms[]` (youtube|tiktok|instagram|meta_ads), `cadence`, `exclude_keywords[]`, `exclude_keywords_strict`, `meta_ads_enabled`, `intent`, `data_intelligence_enabled`, `english_only`, `autopilot`
+- Body (JSON): `name`, `active`, `keywords[]`, `platforms[]` (youtube|tiktok|instagram|meta_ads), `cadence`, `exclude_keywords[]`, `exclude_keywords_strict`, `meta_ads_enabled`, `intent`, `data_intelligence_enabled`, `english_only`, `languages[]` (en|es|pt|fr|de|ja|ko|it|ar|hi|id|tr|ru|zh|…), `autopilot`
 
 ### `DELETE /v1/agents/{id}`
 Delete a content research agent (soft delete)
