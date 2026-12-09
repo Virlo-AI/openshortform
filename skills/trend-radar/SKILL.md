@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Trend radar: TikTok trends this week, ranked for you
@@ -27,7 +27,7 @@ Every claim comes from Virlo calls made this run.
 Not for: what works in one niche over the last month (→ niche-breakouts), choosing a sound in depth (→ sound-scout), writing the scripts (→ script-writer).
 
 ## Before you start
-1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no MCP and no key, use preview mode: show the closest report in `samples/`, labelled as a sample, plus the setup steps.
+1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no MCP and no key, use preview mode: show the closest report in `samples/`, labelled as a sample, plus the setup steps.
 2. **Read `virlo-research/brief.md`.** Its **Account type** line sets the `client_fit` used below:
    - `consumer_brand`, `b2b_saas`, `local_business`, `clinic_healthcare`;
    - or `creator`, which has no `client_fit`; judge fit by topic.

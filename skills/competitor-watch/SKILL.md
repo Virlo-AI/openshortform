@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Competitor watch: TikTok competitor analysis against each account's typical views
@@ -21,10 +21,10 @@ Big accounts look successful because their numbers are big. The useful question 
 Not for: one account's full playbook (→ creator-teardown), one video (→ video-teardown) or ads (→ ad-watch).
 
 ## Before you start
-1. **Use the data layer in the sibling folder `../virlo-api/`.** It's installed alongside this skill; if it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`.
+1. **Use the data layer in the sibling folder `../virlo-api/`.** It's installed alongside this skill; if it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`.
    - Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call.
    - Every HTTP call below runs through `$S`, which means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder. Never `cd` into the skill folder, so `virlo-research/` stays in their project. With MCP, use the tool named beside each call.
-   - With no MCP and no key, use preview mode: show this skill's `samples/` labelled as a sample, plus the setup steps.
+   - With no MCP and no key, use preview mode: show this skill's `samples/` labelled as a sample, plus the setup steps. Also offer the free route in one line: the shortform-audit skill measures one account against its own posts from a CSV the user fills in or exports, with no key (`npx skills add Virlo-AI/openshortform --skill shortform-audit`).
 2. **Get the competitors** from the user or from the brief's competitor list (`virlo-research/brief.md`): 2–5 accounts, plus the user's own if they want a comparison.
    - **Platform:** the one the user names, else the brief's, else TikTok. Say the assumption in one line.
    - **Brand names, not handles?** Try the brand's main handle as it's usually written ("The Ordinary" → `theordinary`). Step 1 checks it's really theirs.

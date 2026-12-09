@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Brand brief: set up your brand once for every social media skill
@@ -28,7 +28,7 @@ The output is `virlo-research/brief.md`, which every Virlo research skill reads 
 Not for: researching the brand's own posts (→ launch-monitor) or its competitors (→ competitor-watch). This skill only records who the user is.
 
 ## Before you start
-1. **This skill needs no key:** it calls no Virlo endpoint, so it works before setup. It may read the user's own website if they give one. The research skills that read the brief use the data layer in the sibling folder `../virlo-api/`; if it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`.
+1. **This skill needs no key:** it calls no Virlo endpoint, so it works before setup. It may read the user's own website if they give one. The research skills that read the brief use the data layer in the sibling folder `../virlo-api/`; if it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`.
 
 ## Workflow
 

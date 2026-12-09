@@ -1,133 +1,86 @@
-<h1 align="center">Social Media Skills for Claude Code, Cursor &amp; AI Agents</h1>
+<h1 align="center">OpenShortForm</h1>
 
 <p align="center">
-  <strong>Social Media Skills is a free, open-source set of 17 Claude skills from Virlo that tell your AI agent what's breaking out on TikTok, Instagram Reels and YouTube Shorts, why it worked, and what to post next.</strong><br />
-  Virlo is social listening for TikTok, Instagram Reels and YouTube Shorts. Virlo searches a database of 23M+ social videos. Last month, across 131,050 TikToks in 10 niches, accounts with under 10,000 followers made 68.8% of the outlier videos.
+  <strong>Free, open-source short-form video intelligence for Claude Code, Cursor and AI agents.</strong><br />
+  Find out which TikTok, YouTube Shorts and Instagram Reels posts actually worked, why, and what to film next: measured against each creator's own posts, not raw views.
 </p>
 
-<p align="center"><sub>Updated Nov 23 2026 · MIT license · works in Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and any agent that reads SKILL.md</sub></p>
+<p align="center"><sub>MIT license · 1 free skill + 17 Virlo-powered skills + a knowledge base · works in Claude Code, Claude.ai, Cursor, Codex, Gemini CLI and any agent that reads SKILL.md</sub></p>
 
 <p align="center">
-  <a href="https://github.com/Virlo-AI/social-media-skills/stargazers"><img src="https://img.shields.io/github/stars/Virlo-AI/social-media-skills?style=flat-square&logo=github&color=ec3586" alt="GitHub stars" /></a>
+  <a href="https://github.com/Virlo-AI/openshortform/stargazers"><img src="https://img.shields.io/github/stars/Virlo-AI/openshortform?style=flat-square&logo=github&color=ec3586" alt="GitHub stars" /></a>
+  <a href="https://skills.sh/virlo-ai/openshortform"><img src="https://skills.sh/b/virlo-ai/openshortform" alt="skills.sh installs" /></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/spec-SKILL.md%20(Agent%20Skills)-2563eb?style=flat-square" alt="Agent Skills spec" /></a>
-  <a href="https://dev.virlo.ai/docs/skills?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills"><img src="https://img.shields.io/badge/browse-all%2017%20skills-10b981?style=flat-square" alt="Browse all 17 skills" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-71717a?style=flat-square" alt="MIT license" /></a>
 </p>
 
-<p align="center">
-  <a href="#how-do-i-install-these-claude-skills">Install</a> ·
-  <a href="#which-social-media-skills-are-included">The 17 skills</a> ·
-  <a href="examples/README.md">24 real reports</a> ·
-  <a href="#how-does-virlo-measure-a-viral-breakout">How we measure</a> ·
-  <a href="#faq">FAQ</a>
-</p>
+```bash
+npx skills add Virlo-AI/openshortform
+```
+<sub>Claude Code plugin: `/plugin marketplace add Virlo-AI/openshortform` then `/plugin install social-media-skills@virlo`. [Other agents](#install).</sub>
 
-![Social Media Skills: ask Claude what's breaking out in fitness and get the outlier videos, a wall of real TikToks with one at 4,534× more views than its creator normally gets, then 3 videos to film next, from a real run on Nov 23 2026](assets/hero.gif)
+Then ask: **"audit @yourhandle on TikTok"**. No key, no paid tool.
 
-## What do these Claude skills do?
+## What's here
 
-These Claude skills turn a plain question ("what's breaking out in fitness right now?") into a sourced report built on Virlo's live TikTok, Reels and Shorts data: the outlier videos, the patterns behind them, and what to film next.
+1. **A free skill, [shortform-audit](skills/shortform-audit/SKILL.md):** one honest audit of one account, yours or a competitor's. It measures every recent post against the account's own typical views, finds the breakouts and what they share, flags bought reach, and ends with 3 things to film, each tied to a real post. The data comes from the free YouTube Data API, your own analytics export, or a short CSV you fill in by hand. Two small Python scripts, standard library only, with tests.
+2. **A [knowledge base](knowledge/README.md):** how to read short-form numbers without fooling yourself, playbooks, real case studies, and [an honest guide to every free and paid source of short-form data](knowledge/data-sources.md). It works without any skill.
+3. **17 Virlo-powered skills** for the jobs a single account can't answer: what's breaking out across a whole niche, trends, sounds, hooks, creators, competitors and Meta ads, from Virlo's database of analysed videos. [Pay per call](#what-the-virlo-skills-cost).
 
-![Outlier videos in fitness: 8 real videos from 95× to 4,534× more views than their creators normally get, from Virlo's fitness run on Nov 23 2026](assets/outliers.png)
+## The free audit, on a real account
 
 ```text
-> what's breaking out in fitness right now, and why?
+> audit @duolingo on TikTok
 
-Fitness breakouts this month are short gym moments from tiny accounts and milestone vlogs:
-8 measured breakouts ran at 95× to 4,534× outlier.
-Top breakouts: @imca95 4,534× (new gym routine reveal) · @koreanjesus67 2,964× · @well_with_lav 2,157×
-Make next: film the class you teach, handheld, about 30 s (handheld vlogs climbing 11.7% → 25.6% of posts)
-Stop: talking-head videos (0.77×) and "here's my routine" tutorial promises (0.77×) are under
-3 searches of 11,819 fitness videos since Oct 24 · 8 breakouts measured · Spent $0.23
-Report: virlo-research/2026-11-23-niche-breakouts-fitness.md
+@duolingo: 15 posts measured, typical views about 500K. 5 breakouts (3×+), possibly repeatable.
+Top: 10.1× ("iced tea" word joke) · 7.0× ("monday thru tsundere") · 4.4× ("a queen who tries")
+What they share: all 3 posts that credit an artist in the caption broke out; 2 of the other 12 did
+Make next: commission the next word joke from an artist, 7–15 s, credit them in the caption
+Stop: plain product posts (0 of 3 broke out, median 0.52×)
+Report: shortform-audit/2026-12-09-duolingo.md
 ```
-<sub>From a real run on Nov 23 2026. [Read the full report](skills/niche-breakouts/samples/fitness.md): every video linked, every number sourced.</sub>
+<sub>From a real run on Dec 9 2026. [Read the full report](skills/shortform-audit/samples/duolingo.md): every post linked, every number from the script.</sub>
 
-The [full report](skills/niche-breakouts/samples/fitness.md) behind that answer gave three things to film this week, what to stop doing, and the proof behind each. **See all [24 real reports](examples/README.md)** across fitness, skincare, personal finance, B2B SaaS, local cafés and sounds, each with its sources and what it cost.
+## Why measure against the creator, not views?
 
-## Why not just ask Claude or ChatGPT what's trending on TikTok?
-
-On its own, an AI model can't see this week's TikTok, Reels or Shorts videos, so it guesses or names old examples. Ask an AI "what's going viral in my niche?" and you get one of two answers. It guesses, because it can't see this week's videos. Or it lists the biggest videos, which mostly shows big accounts having a normal day. Neither tells you what to make.
-
-The Virlo skills read Virlo's database of 23M+ analysed TikTok, Reels and Shorts videos, and answer like a good researcher would:
+Ask an AI "what's going viral?" and you get one of two answers. It guesses, because it can't see this week's videos. Or it lists the biggest videos, which mostly shows big accounts having a normal day.
 
 ![The same 9 fitness videos ranked by views, then re-sorted by outlier: the paid post drops out and small accounts rise to the top](assets/resort.gif)
 
-| Most "what's viral" answers | These skills |
+| Most "what's viral" answers | OpenShortForm |
 |---|---|
-| Rank by raw views | Measure each video against **its own creator** (its outlier multiple). A 2M-view post from a 10M-follower account is a normal day; in Virlo's fitness run, a new gym routine reveal was a **4,534× outlier**. |
-| Count paid posts as viral | Pull **bought reach** out. In Virlo's scan of 1,726 high-reach TikToks across 13 niches, posts labelled paid earned a median 1.81% engagement against 8.53% for organic: 4.7 times less. |
-| Say "use a strong hook" | Quote the **actual hooks** that worked in your niche, with their numbers, and rewrite them for you. |
-| Tell you what's trending everywhere | Tell you what's **over-performing and under-supplied** in your niche, what's crowded, and what's fading. |
-| Make up examples | **Link every video**, end every report with a sources table, and say what the run cost. |
+| Rank by raw views | Measure each post against **its own creator** (its N× outlier). A 2M-view post from a 10M-follower account is a normal day. |
+| Count paid posts as viral | Pull **bought reach** out: posts labelled paid, or with likes under 0.5% of views. |
+| Call one hit a formula | The **repeat check**: 2 or more posts at 10× before anything is called a formula. |
+| Say "use a strong hook" | Quote the **actual posts** that worked, with their numbers, and build the next video on them. |
+| Make up examples | **Link every post**, end every report with a sources table, never invent a number. |
 
-![In Virlo's studies, accounts under 10,000 followers had a breakout rate 21.3× that of 1M+ accounts (27.7% vs 1.3%), and organic TikToks got 4.7× the engagement of paid ones (8.53% vs 1.81%)](assets/stats.png)
+The whole method, in plain words: [knowledge/method](knowledge/method/README.md).
 
-You get things you can act on today: moves to film, hooks, scripts, sounds cleared for brands, a vetted creator shortlist, a competitor gap list.
+## Install
 
-## Which skill should I start with?
+| Where you work | How |
+|---|---|
+| **Claude Code** | `/plugin marketplace add Virlo-AI/openshortform` then `/plugin install social-media-skills@virlo` (all skills plus the Virlo MCP server), or `npx skills add Virlo-AI/openshortform -a claude-code` |
+| **Cursor** | `npx skills add Virlo-AI/openshortform -a cursor` |
+| **Codex, Gemini CLI, Windsurf, VS Code, Cline** | `npx skills add Virlo-AI/openshortform` ([skills.sh](https://skills.sh), needs [Node 18+](https://nodejs.org)) |
+| **Claude.ai** | Download a skill's folder, zip it, and upload it under Settings → Capabilities → Skills (code execution on). For a Virlo-powered skill, upload the `virlo-api` folder too and add the Virlo MCP as a custom connector: `https://dev.virlo.ai/api/mcp/mcp` |
+| **ChatGPT** | Paste the skill's `SKILL.md` into a project's instructions; for the Virlo-powered skills, connect the same MCP |
 
-Start with niche-breakouts ("what's breaking out in my niche?"), then follow the next step each report suggests. By who you are:
-
-| You are | Ask this first | Then |
-|---|---|---|
-| **A brand** | "Set up my brand", then "what's breaking out in my niche right now?" | "Which sounds can we use this week?" · "What do my competitors' best videos do differently?" |
-| **An agency** | "Save a brief for my client <name>", then "what's breaking out in <client's niche>?" | "Find creators for this campaign" · "Show me <competitor>'s Meta ads" · "Watch this niche every week" |
-| **A creator** | "What's breaking out in my niche?" | "Give me hooks for my next video" · "Why did this video go viral? <link>" · "How is my latest post doing?" |
-
-## How do I install these Claude skills?
-
-**Claude Code** (easiest: all 17 skills plus the Virlo MCP server, two lines):
-```text
-/plugin marketplace add Virlo-AI/social-media-skills
-/plugin install social-media-skills@virlo
-```
-
-**Claude.ai** (3 steps):
-1. Download the skill's folder and the `virlo-api` folder from this repo, and zip each one.
-2. In Claude.ai, go to Settings → Capabilities, make sure code execution is on, and upload both zips under Skills.
-3. Add the Virlo MCP as a custom connector: `https://dev.virlo.ai/api/mcp/mcp` ([guide](https://dev.virlo.ai/docs/mcp?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills)).
-
-**Cursor, Codex, Gemini CLI, Windsurf, VS Code, Cline** (needs [Node 18+](https://nodejs.org)):
-```bash
-# All 17 skills
-npx skills add Virlo-AI/social-media-skills
-
-# Just one (always add virlo-api with it: it's the data layer every skill uses)
-npx skills add Virlo-AI/social-media-skills --skill niche-breakouts --skill virlo-api
-
-# See the list first
-npx skills add Virlo-AI/social-media-skills --list
-```
-
-| Where you work | Where the skills go | How |
-|---|---|---|
-| **Claude Code** | `.claude/skills/` or `~/.claude/skills/` | the plugin above, or `npx skills add Virlo-AI/social-media-skills -a claude-code` |
-| **Cursor** | `.cursor/skills/` or `.agents/skills/` | `npx skills add Virlo-AI/social-media-skills -a cursor` |
-| **Codex, Gemini CLI, Windsurf, VS Code, Cline** | `.agents/skills/` | `npx skills add Virlo-AI/social-media-skills` ([skills.sh](https://skills.sh)) |
-| **ChatGPT** | a project | Connect the Virlo MCP and paste the skill's `SKILL.md` into the project's instructions |
+Just the free audit: `npx skills add Virlo-AI/openshortform --skill shortform-audit`. See the list first: `npx skills add Virlo-AI/openshortform --list`.
 
 Each skill is one folder with a plain `SKILL.md` ([Agent Skills spec](https://agentskills.io)). Your agent keeps only each skill's short description in mind and opens the full instructions when your question matches.
-## How do I connect Virlo, and what does it cost?
 
-The Virlo skills are free; the data comes from Virlo's pay-as-you-go API: add $10 to start, with no subscription. Setup takes about 2 minutes: connect a Virlo key or the Virlo MCP.
+## The skills
 
-1. **Sign up** at [dev.virlo.ai](https://dev.virlo.ai/?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills).
-   - Pay as you go: add $10 to start. No subscription, and the balance never expires.
-   - A full niche-breakouts run costs about $0.25, so $10 is about 40 runs.
-2. **Create a key** at [dev.virlo.ai/dashboard/api-keys](https://dev.virlo.ai/dashboard/api-keys?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills), then:
-   ```bash
-   export VIRLO_API_KEY=virlo_tkn_...
-   ```
-   **Or skip the key and connect the MCP** (both use the same API balance). In Claude Code: `claude mcp add --transport http virlo https://dev.virlo.ai/api/mcp/mcp`. Other apps: [dev.virlo.ai/docs/mcp](https://dev.virlo.ai/docs/mcp?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills).
+**Free**
 
-**No key or balance yet? Ask anyway.** Every skill answers with a real sample report, labelled as a sample, plus what your own run would cost, so you see what you'd get before you pay.
+| Skill | Ask it | You get | Cost |
+|---|---|---|---|
+| shortform-audit | "Audit my TikTok", "which of my Shorts worked?", "audit @competitor" | every post measured against the account's own typical views, what the breakouts share, bought reach flagged, 3 things to film | $0 |
+| brand-brief | "Set up my brand" | `brief.md`, so every skill fits your audience, voice and avoid list | $0 |
 
-## Which social media skills are included?
-
-The repo has 17 Claude skills for TikTok, Instagram Reels and YouTube Shorts research, grouped by job:
-
-**Find what's working**
+**Virlo-powered: find what's working across a niche**
 
 ![trend-radar finds a new trend: 195 creators this week, 0 the week before](assets/group-find.png)
 
@@ -138,7 +91,7 @@ The repo has 17 Claude skills for TikTok, Instagram Reels and YouTube Shorts res
 | sound-scout | "Which sounds are about to blow up?" | breakout sounds with example videos, checked for brand use | ~$0.75 |
 | local-scout (beta) | "What's working for cafés in Melbourne?" | place-tagged breakouts and formats | ~$0.15–0.25 |
 
-**Make it**
+**Virlo-powered: make it**
 
 ![hook-bank turns a 33.9M-view hook into your version](assets/group-make.png)
 
@@ -148,76 +101,57 @@ The repo has 17 Claude skills for TikTok, Instagram Reels and YouTube Shorts res
 | content-ideas | "What should I post next?" | 5 ideas, each built on named breakouts | free after niche-breakouts, else ~$0.25 |
 | script-writer | "Write me scripts" | scripts and shot lists, each modelled on one breakout | ~$0.01 a script |
 
-**Study others**
+**Virlo-powered: study others**
 
 ![creator-teardown: 4 of a creator's 15 latest posts were 10×+ outliers](assets/group-study.png)
 
 | Skill | Ask it | You get | Typical cost |
 |---|---|---|---|
 | competitor-watch | "What do my competitors' best videos do differently?" | their breakouts vs the rest, as a gap list | ~$0.03–0.06 |
-| creator-teardown | "Break down this creator" | pillars, outliers, posting times, what to borrow | ~$0.04 |
+| creator-teardown | "Break down this creator" | pillars, outliers, transcripts of the top two, posting times, what to borrow | ~$0.04 |
 | video-teardown | "Why did this video go viral?" | the breakdown plus a remix for you | ~$0.04 (+$0.50 full analysis) |
 | creator-finder | "Find creators for my campaign" | a scored, vetted shortlist and a CSV | ~$0.10 |
 | audience-voice | "What are viewers asking for in the comments?" | questions, objections and requests, quoted | ~$0.06 |
 | ad-watch | "Show me this brand's Meta ads" | hooks, offers and what's new | ~$0.01–0.05 |
 
-**Keep watching**
+**Virlo-powered: keep watching**
 
 ![launch-monitor: after a 3.9M-view founder story, the posts since are down 81%](assets/group-watch.png)
 
 | Skill | Ask it | You get | Typical cost |
 |---|---|---|---|
 | launch-monitor | "How is my post doing?" | how far each post is an outlier on your account, plus comment sentiment | ~$0.01–0.05 a check |
-| niche-monitor | "Watch this niche every week" | a Virlo research agent that collects every week; ask for the digest (or schedule the prompt) and get the 3 things to make | $0.50 a run |
+| niche-monitor | "Watch this niche every week" | a Virlo research agent that collects every week; ask for the digest and get the 3 things to make | $0.50 a run |
+| virlo-api | any Virlo data, raw | the data layer every Virlo-powered skill uses | per call |
 
-**Setup and data**
-| Skill | Ask it | You get | Typical cost |
-|---|---|---|---|
-| brand-brief | "Set up my brand" | `brief.md`, so every skill fits your audience, voice and avoid list | free |
-| virlo-api | any Virlo data, raw | the data layer every skill uses | per call |
+Every Virlo-powered skill says its cost before it runs, asks before anything over $1 or anything recurring, and ends with what it actually spent. With no key, it shows a real sample report, labelled as a sample.
 
-Every skill says its cost before it runs, asks before anything over $1 or anything recurring, and ends with what it actually spent.
+**See [24 real reports](examples/README.md)** across fitness, skincare, personal finance, B2B SaaS, local cafés and sounds, each with its sources and what it cost.
 
-## What can I ask?
+## What the free skill doesn't do
 
-Ask in plain words, the way you'd ask a researcher. For example:
+The free audit reads one account at a time, from data you collect. It can't search every video on a topic, compare a niche across TikTok, Reels and Shorts, keep history, or tell you what's breaking out for accounts you haven't heard of yet. Free sources stop at one account ([what each source can and can't do](knowledge/data-sources.md)); answering those questions needs a database of videos that has already been collected and analysed. That's what Virlo is, and it's what the other 17 skills use. Each free report ends with one note, labelled as an ad, that says Virlo made the skill. Nothing in the free report depends on it.
 
-```text
-What's breaking out in "home workouts" on TikTok this month?
-Give me 20 hooks that work for B2B SaaS talking-head videos, rewritten for us.
-Which sounds are about to blow up that are safe for a family brand?
-What do @competitor1 and @competitor2's best videos do that the rest don't?
-Find 15 fitness creators between 20K and 300K followers who consistently post outlier videos.
-What's working for cafés in Melbourne right now?
-Why did this video go viral? https://www.tiktok.com/@someone/video/…
-```
+## What the Virlo skills cost
 
-## How does Virlo measure a viral breakout?
+The skills are free and MIT-licensed; the data for the Virlo-powered ones comes from Virlo's pay-as-you-go API. Setup takes about 2 minutes.
 
-Virlo calls a video a breakout when it's a 3× outlier or more, so big and small accounts are each measured against themselves.
+1. **Sign up** at [dev.virlo.ai](https://dev.virlo.ai/?utm_source=github&utm_medium=readme&utm_campaign=openshortform): add $10 to start, no subscription. Credits last 3 months ([pricing](https://dev.virlo.ai/pricing?utm_source=github&utm_medium=readme&utm_campaign=openshortform)).
+2. **Create a key** at [dev.virlo.ai/dashboard/api-keys](https://dev.virlo.ai/dashboard/api-keys?utm_source=github&utm_medium=readme&utm_campaign=openshortform), then `export VIRLO_API_KEY=virlo_tkn_...`
+   **Or connect the MCP instead** (same balance): `claude mcp add --transport http virlo https://dev.virlo.ai/api/mcp/mcp`. Other apps: [dev.virlo.ai/docs/mcp](https://dev.virlo.ai/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=openshortform).
 
-**Outlier** = how many times more views a video got than its creator normally gets (judged on their other recent posts). After this, every report just says "outlier" or "N× outlier".
+A full niche-breakouts run costs about $0.25, so $10 is about 40 runs.
 
-- **N× outlier** needs at least 3 of the creator's other recent posts to judge against.
-  - **3× or more:** breakout.
-  - **1.5× to 3×:** above typical.
-  - **0.67× to 1.5×:** about typical.
-  - **Under 0.67×:** below typical.
-- **Across platforms and creator sizes,** we rank by **Virality Score** (VS: how far a video outran its creator's audience; 18 is strong, 35 and up is exceptional), never by raw views.
-- **Content Trends** are formats and memes creators are copying right now. **Topic Trends** are subjects people are talking about. The skills never mix them up.
-- **Patterns** (formats, hooks, sounds) count only when several creators use them. They're labelled **new**, **climbing**, **steady** or **fading** by comparing the last 30 days with the 90 before.
+## How the skills work together
 
-How every number is read: [skills/virlo-api/references/method.md](skills/virlo-api/references/method.md).
-
-## How do the skills work together?
-
-![How the 17 Claude skills fit together: find what's working, make it, study others, keep watching; one question leads to the next](assets/diagram.png)
+![How the skills fit together: find what's working, make it, study others, keep watching; one question leads to the next](assets/diagram.png)
 
 <details><summary>The same map as text</summary>
 
 ```text
+shortform-audit ──► one account, free ──► (a whole niche) niche-breakouts
 brand-brief ──► every skill reads virlo-research/brief.md
-virlo-api   ──► every skill calls Virlo through it (setup, costs, method, endpoints)
+virlo-api   ──► every Virlo-powered skill calls Virlo through it (setup, costs, method, endpoints)
 
 FIND WHAT'S WORKING              MAKE IT                          POST AND LEARN
 niche-breakouts ──┬─► content-ideas ──► script-writer ──► launch-monitor ──► video-teardown
@@ -233,65 +167,42 @@ niche-monitor ────► every week: content-ideas · video-teardown
 
 </details>
 
-Every arrow is a "→ next" a skill offers at the end of its report, so one question leads to the next.
-
-## Design principles
-
-- **Outliers, measured against each video's own creator**, never raw views.
-- **Every number cited.** Every video is linked, and nothing is invented. Reports end with a sources table.
-- **The cost up front,** and the actual spend at the end.
-- **Reports saved to disk** (`virlo-research/`), so they're shareable and re-readable for free.
-- **Public data only.** Never used to track a person.
-
 ## FAQ
 
-**What are Claude skills?**
-Claude skills are folders of instructions (a `SKILL.md` file plus any scripts) that Claude loads only when your request needs them. They follow the open Agent Skills format, so the same skills work in Claude Code, Claude.ai, Cursor, Codex and Gemini CLI. Virlo's social media skills teach your agent how to research TikTok, Reels and Shorts with real data.
+**Is it free?**
+The skills, the scripts and the knowledge base are free and MIT-licensed. The shortform-audit skill runs entirely on free data. The 17 Virlo-powered skills need Virlo data, paid per call (most runs $0.01 to $0.90), and each tells you the price before it spends anything.
 
 **Is there a Claude skill for TikTok?**
-Yes. Virlo's Social Media Skills include 17 Claude skills for TikTok research, which also cover Instagram Reels and YouTube Shorts: what's breaking out in a niche, trending sounds cleared for brands, proven hooks, why a video went viral, competitor and creator teardowns, and scripts. They read Virlo's live data instead of guessing.
-
-**Are the skills free?**
-Yes. The skills are MIT-licensed: use them, change them, ship them. The data comes from Virlo's API, which you pay per call with no subscription. Most runs cost between $0.01 and $0.90, and every skill tells you the price before it spends anything.
-
-**Can I try it before I pay?**
-Yes. Install the skills and ask a question with no key. You'll get a real sample report from the same skill, labelled as a sample, plus the setup steps.
+Yes. shortform-audit audits any TikTok, Shorts or Reels account for free, and the Virlo-powered skills cover what's breaking out in a niche, trending sounds cleared for brands, proven hooks, why a video went viral, competitor and creator teardowns, and scripts.
 
 **Which platforms does it cover?**
 TikTok, Instagram Reels and YouTube Shorts, plus Meta ads (ad-watch).
 
 **Do I need to know how to code?**
-No. You type questions in plain words ("what should I post this week?"). In Claude Code the install is two lines (the plugin). Elsewhere it's one `npx` command, which needs Node 18 or newer.
+No. You type questions in plain words ("which of my videos worked?"). Installing is one `npx` command, which needs Node 18 or newer. The free audit's scripts need Python 3, which most computers already have.
 
-**Does it work in Claude.ai, ChatGPT or Cursor?**
-Yes. Claude Code, Cursor, Codex, Gemini CLI, Windsurf and VS Code load the skills directly. In Claude.ai: zip the skill's folder and the `virlo-api` folder, upload both under Settings → Capabilities → Skills, and add the Virlo MCP as a custom connector (`https://dev.virlo.ai/api/mcp/mcp`). In ChatGPT, connect the same MCP and paste the skill's `SKILL.md` into a project.
-
-**Can Claude find trending TikTok videos?**
-With these skills, yes. The trend-radar and niche-breakouts skills pull this week's Content Trends and breakout videos from Virlo's database of 23M+ social videos, link every video, and say how big an outlier each one is. Without live data, Claude can only guess.
+**Does the free audit scrape TikTok or Instagram?**
+No. It uses the official YouTube Data API, your own analytics export, or numbers you copy from a public profile. It never gets around a platform's login, rate limits or bot protection. [Where else to get data](knowledge/data-sources.md).
 
 **Can I use it for clients?**
-Yes. Run `brand-brief` once per client, and every skill tailors its answer to that client's audience, voice and avoid list.
+Yes. Run `brand-brief` once per client, and every skill tailors its answer to that client's audience, voice and avoid list. The knowledge base is yours to reuse in client work.
 
 **Is my data safe?**
-Your API key only ever goes in the request header to Virlo, and the skills never print or save it. The skills read public posts only and never build a profile of a private person.
+A Virlo key only ever goes in the request header to Virlo, and the skills never print or save it. The skills read public posts only and never build a profile of a private person.
 
 ## Data and method
 
-- **Source:** Virlo's database of 23M+ analysed TikTok, Instagram Reels and YouTube Shorts videos, read through the public Virlo API (`api.virlo.ai`).
-- **Sample reports:** real runs of these skills on Nov 23 2026 (one weekly digest from Nov 22), each with its prompt, every source video linked, and what it cost. Numbers are as of the run date.
-- **Method:** "N× outlier" compares a video with its creator's other recent posts; Virality Score compares it with the creator's audience size. Full method: [method.md](skills/virlo-api/references/method.md).
-- **How the reports are made:** an AI agent follows these skills step by step on live data; the reports are checked by the Virlo team. Nothing is mocked.
-- **Limitations:** each report reads a sample (first pages of search, about 15-25 posts per creator), and short-form moves fast, so a run is a snapshot of that week.
-- **Cite as:** Virlo, *Social Media Skills for Claude Code, Cursor & AI Agents*, November 2026, github.com/Virlo-AI/social-media-skills.
-
-## Links
-
-[Get a key ($10 to start)](https://dev.virlo.ai/?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills) · [Pricing](https://dev.virlo.ai/pricing?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills) · [API docs](https://dev.virlo.ai/docs?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills) · [MCP](https://dev.virlo.ai/docs/mcp?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills) · [All skills](https://dev.virlo.ai/docs/skills?via=skills&utm_source=github&utm_medium=readme&utm_campaign=social-media-skills)
+- **Free audit data:** whatever the user collects (YouTube Data API, their own export, or by hand), measured by `skills/shortform-audit/scripts/audit.py`.
+- **Virlo-powered data:** Virlo's database of analysed TikTok, Instagram Reels and YouTube Shorts videos, read through the public Virlo API (`api.virlo.ai`).
+- **Method:** "N× outlier" compares a post with its creator's other recent posts. Full method: [knowledge/method](knowledge/method/README.md); the Virlo-specific parts (Virality Score, search, trends): [method.md](skills/virlo-api/references/method.md).
+- **Sample reports:** real runs, each with its prompt, every source linked, and what it cost. Numbers are as of the run date.
+- **Limitations:** each report reads a sample (about 15–30 posts per account, first pages of a search), and short-form moves fast, so a run is a snapshot.
+- **Cite as:** Virlo, *OpenShortForm: open-source short-form video intelligence*, 2026, github.com/Virlo-AI/openshortform.
 
 ## Contributing
 
-Found a way to make a skill sharper, or have a new one? Open a PR. Read [AGENTS.md](AGENTS.md) first, and run `node scripts/validate.mjs` before you submit: it checks every endpoint against Virlo's live API spec.
+Issues and pull requests are welcome: sharper method, new checks, new playbooks, a data source we missed or got wrong. Read [AGENTS.md](AGENTS.md) first, and run `node scripts/validate.mjs` and `python3 -I skills/shortform-audit/scripts/tests/test_audit.py` before you submit.
 
 ## License
 
-MIT
+MIT. Made by [Virlo](https://dev.virlo.ai/?utm_source=github&utm_medium=readme&utm_campaign=openshortform).

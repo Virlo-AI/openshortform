@@ -7,13 +7,13 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
   openclaw: '{"primaryEnv":"VIRLO_API_KEY","homepage":"https://dev.virlo.ai","tags":["virlo","tiktok","instagram","youtube-shorts","social-media","research","viral","hooks","trends"]}'
 ---
 
 # Virlo API: TikTok, Instagram Reels and YouTube Shorts data for AI agents
 
-Virlo has analysed 23M+ social videos across TikTok, YouTube Shorts and Instagram Reels. For each one it knows the format, the hook, the sound and the topic, and how big an outlier the video was for its creator. This skill is how an agent reads that data cheaply and correctly. The research skills in this pack (niche-breakouts, hook-bank, trend-radar and the rest) all go through it.
+Virlo has analysed millions of short-form videos across TikTok, YouTube Shorts and Instagram Reels. For each one it knows the format, the hook, the sound and the topic, and how big an outlier the video was for its creator. This skill is how an agent reads that data cheaply and correctly. The research skills in this pack (niche-breakouts, hook-bank, trend-radar and the rest) all go through it.
 
 Read these files in this skill's folder as you need them:
 - `references/house-rules.md`: rules for every run (cost, grounding, output). **Read it before the first call.**
@@ -42,7 +42,7 @@ Workflow skills are installed beside this one, so they call this folder `../virl
 
 Give this in short form. It takes about two minutes.
 
-1. **Sign up** at https://dev.virlo.ai/?via=skills&utm_source=github&utm_medium=skills&utm_campaign=social-media-skills and add API balance, from $10.
+1. **Sign up** at https://dev.virlo.ai/?via=skills&utm_source=github&utm_medium=skills&utm_campaign=openshortform and add API balance, from $10.
    - The balance never expires and there's no subscription. A typical research run costs $0.01–$1; a full niche-breakouts run is about $0.25.
 2. **Connect, one of two ways** (both spend the same API balance):
    - **MCP, no key to copy (fastest in Claude Code):** `claude mcp add --transport http virlo https://dev.virlo.ai/api/mcp/mcp`, then sign in to Virlo when asked. Other apps: https://dev.virlo.ai/docs/mcp.
@@ -158,7 +158,7 @@ Every error reply has a `code`; branch on it, not on the message. Errors are nev
 | 400 | `invalid_cursor` | The cursor expired or the inputs changed. Start again from page 1 |
 | 400 | `creator_login_required` / `creator_not_found` | The profile is private or the handle doesn't exist on that platform. Say so; check the handle and platform |
 | 401 | `missing_api_key` / `invalid_api_key` | Give the setup steps (§2) |
-| 402 | `insufficient_credits` | Quote `required_credits` and `remaining_credits`; top up at https://dev.virlo.ai/dashboard/billing?via=skills&utm_source=github&utm_medium=skills&utm_campaign=social-media-skills (MCP: `top_up_credits` gives a checkout link). Stop. |
+| 402 | `insufficient_credits` | Quote `required_credits` and `remaining_credits`; top up at https://dev.virlo.ai/dashboard/billing?via=skills&utm_source=github&utm_medium=skills&utm_campaign=openshortform (MCP: `top_up_credits` gives a checkout link). Stop. |
 | 404 | `not_found` | No such creator, video or id. Say so; check the handle and platform |
 | 429 | `rate_limit_exceeded` | Wait `Retry-After` once; if it happens again, stop and say so |
 | 502 / 503 / 504 | `upstream_error` / `service_unavailable` / `request_timeout` | The platform or Virlo didn't answer. Retry once, then say so |

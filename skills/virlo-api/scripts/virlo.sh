@@ -39,7 +39,7 @@ no_key() {
 status=no_key
 No Virlo API key found (VIRLO_API_KEY, ~/.config/virlo/env or ./.env).
 Get one:
-  1. Sign up at https://dev.virlo.ai/?via=skills&utm_source=github&utm_medium=skills&utm_campaign=social-media-skills
+  1. Sign up at https://dev.virlo.ai/?via=skills&utm_source=github&utm_medium=skills&utm_campaign=openshortform
      Pay as you go: add $10 to start. No subscription, and the balance never expires.
   2. Create a key at https://dev.virlo.ai/dashboard/api-keys
   3. export VIRLO_API_KEY=virlo_tkn_...   (or a VIRLO_API_KEY= line in ~/.config/virlo/env)
@@ -139,7 +139,7 @@ echo "status=$code cost=${cost:-\$0} credits=${credits:-0} balance=${balance:-?}
 case "$code" in
   2*) exit 0 ;;
   401) echo "The key was rejected (401). Check it at https://dev.virlo.ai/dashboard/api-keys." >&2; exit 4 ;;
-  402) echo "Not enough balance (402): read required_credits and remaining_credits in $out. Top up: https://dev.virlo.ai/dashboard/billing?via=skills&utm_source=github&utm_medium=skills&utm_campaign=social-media-skills" >&2; exit 4 ;;
+  402) echo "Not enough balance (402): read required_credits and remaining_credits in $out. Top up: https://dev.virlo.ai/dashboard/billing?via=skills&utm_source=github&utm_medium=skills&utm_campaign=openshortform" >&2; exit 4 ;;
   429) echo "Rate limited (429). Retry-After: $(header 'Retry-After' "$hdr")s." >&2; exit 4 ;;
   4*) echo "Request refused ($code $(field code "$out")). Not billed. The reason is in $out: fix the input and call once more." >&2; exit 4 ;;
   000) echo "Could not reach api.virlo.ai. Not billed. Check the connection and retry once." >&2; exit 5 ;;

@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Content ideas: what to post on TikTok, Reels and Shorts next
@@ -25,7 +25,7 @@ Each one is rewritten for the user's own account. When fewer than five pass, you
 Not for: the opening line alone (→ hook-bank), a full script (→ script-writer), this week's memes (→ trend-radar).
 
 ## Before you start
-1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps.
+1. **Load the data layer.** It's the sibling folder `../virlo-api/`, installed alongside this skill. If it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`. Read `../virlo-api/SKILL.md` (data path, setup, errors) and `../virlo-api/references/house-rules.md` before the first call. `$S` in any command below means `<this skill's folder>/../virlo-api/scripts/virlo.sh`, run as `bash <this skill's folder>/../virlo-api/scripts/virlo.sh …` from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps.
 2. **Read `virlo-research/brief.md`:** who it's for, what they can film, voice, avoid list, platforms. Ideas the user can't film are useless. If the brief doesn't say what they can film, assume one person with a phone in their own space, say so in one line, and mark any idea that needs more (a second person, a location, props).
 3. **Find the evidence.**
    - **A niche-breakouts report under 7 days old** in `virlo-research/` whose topic words and platforms match this ask, plus its `.cache/`: use it, free, and name the report in Method. A report run before the brief existed can be reused: apply the brief on top (on-brief labels, what they can film, avoid list) and say in the report that the data predates the brief. A report made for a different brief or client slug isn't reused. If the topic words or platforms differ, run fresh.

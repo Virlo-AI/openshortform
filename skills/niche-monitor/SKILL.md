@@ -7,7 +7,7 @@ metadata:
   author: Virlo
   version: 1.0.0
   homepage: https://dev.virlo.ai/docs/skills
-  repository: https://github.com/Virlo-AI/social-media-skills
+  repository: https://github.com/Virlo-AI/openshortform
 ---
 
 # Niche monitor: a weekly TikTok trend digest for your niche
@@ -23,7 +23,7 @@ Library searches tell you what Virlo has already analysed. A research agent goes
 Not for: a one-time read of what's working now (→ niche-breakouts, about $0.25, nothing recurring).
 
 ## Before you start
-1. **Use the data layer in the sibling folder `../virlo-api/`.** If it's missing, install it with `npx skills add Virlo-AI/social-media-skills --skill virlo-api`. Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call; `$S` means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no usable MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps and this run's price.
+1. **Use the data layer in the sibling folder `../virlo-api/`.** If it's missing, install it with `npx skills add Virlo-AI/openshortform --skill virlo-api`. Read `../virlo-api/SKILL.md` and `../virlo-api/references/house-rules.md` before the first call; `$S` means the path `<this skill's folder>/../virlo-api/scripts/virlo.sh`, always called as `bash $S …`, run from the user's project folder (never `cd` into the skill folder, so `virlo-research/` stays in their project). With no usable MCP and no key, use preview mode: show `samples/` labelled as a sample, plus the setup steps and this run's price.
 2. **Read the brief** (`virlo-research/brief.md`): search words, competitors, avoid list, platforms, language. With no brief, offer brand-brief in one line and carry on.
 3. **Check what already exists (free):** MCP `list_my_research`; HTTP `GET /v1/agents`. It lists agents made over the API and in the Virlo app. Also read `virlo-research/monitors.md` if it exists.
    - The user asked for a digest: go to **B**. Several agents? Use the one they name, else ask which. None? Say so and offer **A**.

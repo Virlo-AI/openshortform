@@ -1,7 +1,7 @@
 {
   "name": "virlo",
   "interface": {
-    "displayName": "Virlo Social Media Skills"
+    "displayName": "OpenShortForm (Virlo)"
   },
   "plugins": [
     {
