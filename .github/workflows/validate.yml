@@ -27,4 +27,4 @@ jobs:
       - name: Endpoint reference matches the live API spec
         run: node scripts/gen-reference.mjs --check
       - name: Manifests are valid JSON
-        run: for f in .claude-plugin/*.json .codex-plugin/*.json .agents/plugins/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+        run: for f in plugin.json .claude-plugin/*.json .codex-plugin/*.json .agents/plugins/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
