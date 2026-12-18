@@ -288,9 +288,9 @@ The fields the research skills read, per endpoint. Nested fields use dots; `[]` 
 - `data.category`: Category slice ('all' when not filtered).
 - `data.snapshot_date`: Date of the daily snapshot the stats come from.
 - `data.types`
-- `data.types[].value`: Taxonomy value. Includes 'none' (no discernible hook) for corpus accounting.
+- `data.types[].value`: Hook type. The visual_hook_type list also has 'none' (no clear visual hook).
 - `data.types[].video_count`: Hooks in the corpus with this value for the selected slice.
-- `data.types[].share_of_corpus`: Share of the slice corpus (0-1).
+- `data.types[].share_of_corpus`: Share of the slice (0-1). For hook_type, the slice is videos with a verified type.
 - `data.types[].total_views`
 - `data.types[].avg_views`
 - `data.types[].median_views`
@@ -303,7 +303,7 @@ The fields the research skills read, per endpoint. Nested fields use dots; `[]` 
 
 - `data`
 - `data[].hook_text`: Verbatim opening line — a contiguous substring of the first ~6 seconds of speech, or the frame-1 on-screen text when there is no spoken hook. Never p…
-- `data[].hook_type`: Spoken/text hook classification. GET /v1/hooks/types lists the values; the list grows over time.
+- `data[].hook_type`: What the opening line does: question, bold_claim, promise, callout, contrast, relatable_pov or story_open. Set when the type is verified, null otherw…
 - `data[].visual_hook_type`: First-frame visual classification (12-value vocabulary). Orthogonal to hook_type. Null for slideshows.
 - `data[].content_type`
 - `data[].platform`
