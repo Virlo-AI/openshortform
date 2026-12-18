@@ -446,13 +446,13 @@ Get an agent’s slideshows
 Get an agent’s Meta ads
 - Cost: free. MCP: `get_agent_data`
 - Path: `id`*
-- Query: `limit`, `page`, `order_by` (created_at|page_like_count), `sort` (asc|desc)
+- Query: `limit`, `page`, `order_by` (created_at|page_like_count), `sort` (asc|desc), `offset`
 
 ### `GET /v1/agents/{id}/creators/outliers`
 Get an agent’s creator outliers
 - Cost: free. MCP: `get_agent_data`
 - Path: `id`*
-- Query: `limit`, `page`, `order_by` (outlier_ratio|avg_views|follower_count|weighted_score|rising), `sort` (asc|desc), `platform` (youtube|tiktok|instagram), `follower_tier` (nano|micro|mid|macro), `category`
+- Query: `limit`, `page`, `offset`, `order_by` (outlier_ratio|avg_views|follower_count|weighted_score|rising), `sort` (asc|desc), `platform` (youtube|tiktok|instagram), `follower_tier` (nano|micro|mid|macro), `category`
 
 ### `GET /v1/agents/{id}/benchmarks`
 Get genre benchmarks for an agent
@@ -496,7 +496,7 @@ Query AI analyses for an agent
 List an agent’s runs
 - Cost: free. MCP: `get_agent_data`
 - Path: `id`*
-- Query: `limit`, `page`
+- Query: `limit`, `page`, `offset`
 
 ### `GET /v1/agents/{id}/runs/{run_id}`
 Get one run
